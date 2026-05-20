@@ -1,0 +1,26 @@
+# ==============================================================================
+# AWS Configuration Example (~/.aws/config)
+# Demonstrates how to authenticate keylessly using aws_signing_helper via credential_process
+# ==============================================================================
+
+# 1. Host-based Environment Profile
+# For direct execution on Linux / macOS / ARM64 external servers.
+[profile dev]
+region = us-east-1
+credential_process = /usr/local/bin/aws_signing_helper credential-process \
+  --certificate /etc/ssl/certs/roles-anywhere/client.crt \
+  --private-key /etc/ssl/certs/roles-anywhere/client.key \
+  --trust-anchor-arn arn:aws:rolesanywhere:us-east-1:123456789012:trust-anchor/YOUR_TRUST_ANCHOR_ID \
+  --profile-arn arn:aws:rolesanywhere:us-east-1:123456789012:profile/YOUR_PROFILE_ID \
+  --role-arn arn:aws:rolesanywhere:us-east-1:123456789012:role/roles-anywhere-demo-demo-roles-anywhere-s3-role
+
+# 2. Containerized Environment Profile (Docker)
+# For containerized workloads where paths are mapped inside the container workspace.
+[profile dev-docker]
+region = us-east-1
+credential_process = /usr/local/bin/aws_signing_helper credential-process \
+  --certificate /certs/workload/client.crt \
+  --private-key /certs/workload/client.key \
+  --trust-anchor-arn arn:aws:rolesanywhere:us-east-1:123456789012:trust-anchor/YOUR_TRUST_ANCHOR_ID \
+  --profile-arn arn:aws:rolesanywhere:us-east-1:123456789012:profile/YOUR_PROFILE_ID \
+  --role-arn arn:aws:rolesanywhere:us-east-1:123456789012:role/roles-anywhere-demo-demo-roles-anywhere-s3-role

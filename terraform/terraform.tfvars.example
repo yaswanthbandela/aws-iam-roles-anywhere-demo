@@ -1,0 +1,16 @@
+# AWS Regional Target
+aws_region = "us-east-1"
+
+# Environment Tag
+environment = "dev"
+
+# Project Namespace Prefix
+project_name = "roles-anywhere-demo"
+
+# IAM Roles Anywhere Config Names
+trust_anchor_name = "demo-trust-anchor"
+profile_name      = "demo-profile"
+role_name         = "demo-roles-anywhere-s3-role"
+
+# Certificate Settings
+trust_anchor_ca_cert_path = "../certs/ca/ca.crt"

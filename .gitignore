@@ -1,0 +1,26 @@
+# X.509 Certificates and Keys
+*.key
+*.crt
+*.pem
+*.csr
+certs/ca/
+certs/workload/
+
+# Environment Variables
+.env
+.env.*
+
+# Terraform State and Files
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!terraform.tfvars.example
+
+# IDEs and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  workload:
+    image: python:3.11-slim
+    container_name: roles-anywhere-workload
+    working_dir: /app
+    volumes:
+      # Mount the certs folder to provide client certificates and CA trust anchor
+      - ../certs:/certs:ro
+      
+      # Mount the local AWS configuration to provide the credential_process profile
+      - ./aws-config-example:/root/.aws/config:ro
+      
+      # Mount the boto3 script to execute inside the container
+      - ./boto3-test.py:/app/boto3-test.py:ro
+
+    environment:
+      # Use the docker-compatible AWS profile specified in aws-config-example
+      - AWS_PROFILE=dev-docker
+      # Ensure boto3 output prints directly
+      - PYTHONUNBUFFERED=1
+
+    # Install aws_signing_helper and boto3 inside the container upon launch
+    # Then execute the boto3 verification script
+    entrypoint: >
+      bash -c "
+      apt-get update && apt-get install -y curl &&
+      curl -L -o /usr/local/bin/aws_signing_helper https://rolesanywhere.amazonaws.com/releases/1.4.0/linux/amd64/aws_signing_helper &&
+      chmod +x /usr/local/bin/aws_signing_helper &&
+      pip install boto3 &&
+      python /app/boto3-test.py YOUR_BUCKET_NAME dev
+      "
